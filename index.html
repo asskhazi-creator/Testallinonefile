@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1e5128">
+    <title>Complete Single File App</title>
+    
+    <!-- ========== CSS (Embedded) ========== -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px;
+            transition: transform 0.3s;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 20px;
+            background: #f0f0f0;
+            border-radius: 10px;
+            min-height: 100px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Complete Single File App</h1>
+        
+        <div style="text-align: center;">
+            <button class="btn" onclick="showMessage()">Click Me!</button>
+            <button class="btn" onclick="fetchData()">Fetch Data</button>
+            <button class="btn" onclick="calculate()">Calculate</button>
+        </div>
+
+        <div class="result" id="result">
+            <p>Result will appear here...</p>
+        </div>
+
+        <div style="margin-top: 30px; text-align: center;">
+            <p><strong>Features:</strong></p>
+            <p>✅ HTML + CSS + JavaScript Combined</p>
+            <p>✅ TypeScript Logic (Compiled to JS)</p>
+            <p>✅ External Libraries (CDN)</p>
+            <p>✅ PWA Support (Inline)</p>
+            <p>✅ Single File Deployment</p>
+        </div>
+    </div>
+
+    <!-- ========== External Libraries (CDN) ========== -->
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.17.21/lodash.min.js"></script>
+
+    <!-- ========== TypeScript Code (Compiled to JavaScript) ========== -->
+    <script>
+        // TypeScript Interface (Compiled)
+        // interface UserData {
+        //     name: string;
+        //     email: string;
+        //     age: number;
+        // }
+
+        // TypeScript Function (Compiled to JavaScript)
+        function displayUser(user) {
+            return "Name: " + user.name + ", Email: " + user.email + ", Age: " + user.age;
+        }
+
+        // TypeScript Class (Compiled)
+        var Calculator = /** @class */ (function () {
+            function Calculator() {
+                this.history = [];
+            }
+            Calculator.prototype.add = function (a, b) {
+                var result = a + b;
+                this.history.push(a + " + " + b + " = " + result);
+                return result;
+            };
+            Calculator.prototype.subtract = function (a, b) {
+                var result = a - b;
+                this.history.push(a + " - " + b + " = " + result);
+                return result;
+            };
+            Calculator.prototype.getHistory = function () {
+                return this.history;
+            };
+            return Calculator;
+        }());
+
+        var calc = new Calculator();
+    </script>
+
+    <!-- ========== Main JavaScript Application ========== -->
+    <script>
+        // Application State
+        let clickCount = 0;
+
+        // Function 1: Show Message
+        function showMessage() {
+            clickCount++;
+            const result = document.getElementById('result');
+            result.innerHTML = `
+                <h3>🎉 Button Clicked!</h3>
+                <p>Total clicks: <strong>${clickCount}</strong></p>
+                <p>Current time: ${new Date().toLocaleTimeString()}</p>
+                <p>Using Lodash: ${_.capitalize('hello world')}</p>
+            `;
+        }
+
+        // Function 2: Fetch Data (Using Axios)
+        async function fetchData() {
+            const result = document.getElementById('result');
+            result.innerHTML = '<p>Loading...</p>';
+
+            try {
+                // Using external library (Axios)
+                const response = await axios.get('https://jsonplaceholder.typicode.com/users/1');
+                const user = response.data;
+
+                // Using TypeScript compiled function
+                const userInfo = displayUser({
+                    name: user.name,
+                    email: user.email,
+                    age: 25
+                });
+
+                result.innerHTML = `
+                    <h3>📡 Data Fetched Successfully!</h3>
+                    <p><strong>${userInfo}</strong></p>
+                    <p>Company: ${user.company.name}</p>
+                    <p>City: ${user.address.city}</p>
+                `;
+            } catch (error) {
+                result.innerHTML = `<p style="color: red;">❌ Error: ${error.message}</p>`;
+            }
+        }
+
+        // Function 3: Calculate (Using TypeScript Class)
+        function calculate() {
+            const num1 = Math.floor(Math.random() * 100);
+            const num2 = Math.floor(Math.random() * 100);
+
+            const addResult = calc.add(num1, num2);
+            const subResult = calc.subtract(num1, num2);
+            const history = calc.getHistory();
+
+            const result = document.getElementById('result');
+            result.innerHTML = `
+                <h3>🧮 Calculator Results</h3>
+                <p>Numbers: ${num1} and ${num2}</p>
+                <p>Addition: <strong>${addResult}</strong></p>
+                <p>Subtraction: <strong>${subResult}</strong></p>
+                <h4>History:</h4>
+                <ul>
+                    ${history.map(h => `<li>${h}</li>`).join('')}
+                </ul>
+            `;
+        }
+
+        // ========== PWA: Inline Manifest ==========
+        const manifest = {
+            name: "Complete Single File App",
+            short_name: "SingleApp",
+            description: "All code in one HTML file",
+            start_url: "./",
+            display: "standalone",
+            background_color: "#667eea",
+            theme_color: "#667eea",
+            icons: [
+                {
+                    src: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' fill='%23667eea'/><text x='96' y='120' font-size='80' text-anchor='middle' fill='white' font-family='Arial'>🚀</text></svg>",
+                    sizes: "192x192",
+                    type: "image/svg+xml"
+                }
+            ]
+        };
+
+        const manifestBlob = new Blob([JSON.stringify(manifest)], {type: 'application/json'});
+        const manifestURL = URL.createObjectURL(manifestBlob);
+        const manifestLink = document.createElement('link');
+        manifestLink.rel = 'manifest';
+        manifestLink.href = manifestURL;
+        document.head.appendChild(manifestLink);
+
+        // ========== PWA: Inline Service Worker ==========
+        const swCode = `
+            const CACHE_NAME = 'single-app-v1';
+            const urlsToCache = ['./'];
+
+            self.addEventListener('install', event => {
+                event.waitUntil(
+                    caches.open(CACHE_NAME)
+                        .then(cache => cache.addAll(urlsToCache))
+                );
+            });
+
+            self.addEventListener('fetch', event => {
+                event.respondWith(
+                    caches.match(event.request)
+                        .then(response => response || fetch(event.request))
+                );
+            });
+        `;
+
+        const swBlob = new Blob([swCode], {type: 'application/javascript'});
+        const swURL = URL.createObjectURL(swBlob);
+
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register(swURL)
+                .then(reg => console.log('✅ Service Worker registered'))
+                .catch(err => console.log('❌ Service Worker failed', err));
+        }
+
+        // ========== Initialize App ==========
+        console.log('🚀 App loaded successfully!');
+        console.log('📦 External libraries: Axios, Lodash');
+        console.log('📝 TypeScript compiled code included');
+    </script>
+</body>
+</html>
